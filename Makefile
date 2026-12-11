@@ -1,19 +1,25 @@
 
+.SUFFIXES:
+
+ifeq ($(strip $(DEVKITARM)),)
+$(error Please set DEVKITARM)
+endif
+
+TOPDIR ?= $(CURDIR)
+
+include $(DEVKITARM)/3ds_rules
+
 TARGET := MonkeyBoi
 BUILD := build
 SOURCES := source
+DATA :=
 INCLUDES :=
 
 APP_TITLE := MonkeyBoi Tic-Tac-Toe
 APP_DESCRIPTION := Superpowered Tic-Tac-Toe
 APP_AUTHOR := MonkeyBoi
 
-include $(DEVKITPRO)/libctru/default_config
+CFLAGS += -Wall -O2 -mword-relocations \
+-ffunction-sections -fdata-sections
 
-CFLAGS := $(CFLAGS) -Wall -O2 -mword-relocations \
--fomit-frame-pointer -ffunction-sections \
--fdata-sections
-
-LDFLAGS := $(LDFLAGS) -Wl,--gc-sections
-
-include $(DEVKITPRO)/devkitARM/3ds_rules
+LIBS := -lctru -lm
